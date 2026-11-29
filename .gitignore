@@ -1,0 +1,12 @@
+# 환경 / 캐시
+venv/
+__pycache__/
+*.pyc
+
+# 데이터셋 (용량 큼, Kaggle에서 직접 받기) 및 분할 결과
+DATASET/
+data/
+
+# 모델 가중치 (팀원에게 별도 공유) 및 이전 실행 백업
+*.pth
+backup_run1/

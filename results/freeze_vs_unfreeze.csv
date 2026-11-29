@@ -1,0 +1,3 @@
+model,test_acc,precision,recall,f1,best_val_acc,total_train_sec,sec_per_epoch
+Teacher-ResNet18-freeze,0.9262,0.9061,0.9322,0.9189,0.9318,633.8,42.2533
+Teacher-ResNet18-unfreeze,0.9537,0.9522,0.9442,0.9482,0.9617,1135.17,75.678
