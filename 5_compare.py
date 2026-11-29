@@ -9,7 +9,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-ROOT = Path("C:/archive")
+ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results"
 
 runs = {

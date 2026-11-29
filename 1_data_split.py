@@ -30,8 +30,9 @@ from pathlib import Path
 # ----------------------------------------------------------------------
 # 0. 경로 설정 (팀원과 공유할 때 이 부분만 바꾸면 됨)
 # ----------------------------------------------------------------------
-RAW_DIR = Path(r"C:/archive/DATASET")   # 원본 (TRAIN/TEST 아래 O,R)
-OUT_DIR = Path(r"C:/archive/data")      # 분할 결과를 저장할 폴더
+ROOT = Path(__file__).resolve().parent   # 이 스크립트가 있는 폴더 (어느 PC든 동일하게 동작)
+RAW_DIR = ROOT / "DATASET"               # 원본 (TRAIN/TEST 아래 O,R)
+OUT_DIR = ROOT / "data"                  # 분할 결과를 저장할 폴더
 CLASSES = ["O", "R"]             # O = Organic(유기성), R = Recyclable(재활용)
 SPLIT_RATIO = {"train": 0.70, "val": 0.15, "test": 0.15}
 SEED = 42                        # 재현성을 위해 고정 (팀원과 똑같은 결과 나오게)

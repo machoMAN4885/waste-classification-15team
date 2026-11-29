@@ -17,7 +17,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms, models
 
-ROOT = Path("C:/archive")
+ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 BATCH_SIZE = 32
@@ -25,7 +25,7 @@ BATCH_SIZE = 32
 spec = importlib.util.spec_from_file_location("evaluate3", ROOT / "3_evaluate.py")
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
-# 산출물이 현재 폴더가 아닌 C:/archive/results 에 모이도록 고정
+# 산출물이 실행 위치와 상관없이 <프로젝트>/results 에 모이도록 고정
 OUT = ROOT / "results"
 OUT.mkdir(exist_ok=True)
 ev.RESULTS_CSV = OUT / "results_table.csv"

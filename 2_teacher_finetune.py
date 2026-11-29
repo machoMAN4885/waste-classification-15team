@@ -17,6 +17,7 @@
 import json
 import sys
 import time
+from pathlib import Path
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
@@ -33,14 +34,15 @@ NUM_CLASSES = 2          # Organic / Recyclable
 BATCH_SIZE = 32
 NUM_EPOCHS = 15          # 일단 15로 시작, 학습곡선 보고 조정
 LR = 1e-4
-DATA_DIR = r"C:/archive/data"   # 1_data_split.py 결과물 (train/val/test 폴더)
+ROOT = Path(__file__).resolve().parent   # 이 스크립트가 있는 폴더 기준 (어느 PC든 동일)
+DATA_DIR = str(ROOT / "data")   # 1_data_split.py 결과물 (train/val/test 폴더)
 # 실행: python 2_teacher_finetune.py            -> backbone freeze (fc만 학습, ch11 기본)
 #       python 2_teacher_finetune.py --unfreeze -> 전체 파라미터 학습 (비교 실험용)
 # 나머지 조건(batch/epoch/lr/증강/가중손실)은 동일하게 유지해야 공정 비교가 됨
 UNFREEZE = "--unfreeze" in sys.argv
 SUFFIX = "_unfreeze" if UNFREEZE else ""
-SAVE_PATH = rf"C:/archive/teacher_resnet18{SUFFIX}.pth"
-HISTORY_PATH = rf"C:/archive/teacher_history{SUFFIX}.json"
+SAVE_PATH = str(ROOT / f"teacher_resnet18{SUFFIX}.pth")
+HISTORY_PATH = str(ROOT / f"teacher_history{SUFFIX}.json")
 
 
 def build_dataloaders():
