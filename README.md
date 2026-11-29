@@ -1,0 +1,86 @@
+# 유기성 vs 재활용 쓰레기 이진 분류 (지식 증류 기반)
+
+컴퓨터비전응용 15조 팀 프로젝트 (류동우, 이새열)
+
+쓰레기 이미지를 **Organic(유기성, O)** 과 **Recyclable(재활용, R)** 로 분류하는 이진 분류 프로젝트입니다.
+ResNet18 teacher를 파인튜닝하고, 전공책 스타일의 간단한 CNN student에 **지식 증류(Knowledge Distillation)** 를 적용해
+일반 학습 student 와 KD student 를 비교하는 것이 최종 목표입니다.
+
+## 진행 현황
+
+| 단계 | 담당 | 상태 |
+|---|---|---|
+| 데이터 정리 / 분할 (중복 제거 포함) | 이새열 | 완료 |
+| Teacher(ResNet18) 파인튜닝 — freeze / unfreeze 비교 | 이새열 | 완료 |
+| 평가 지표(표/그래프) | 이새열 | 완료 |
+| Student CNN 구현, 일반 학습 | 류동우 | 진행 예정 |
+| KD 학습, 일반 student vs KD student 비교 | 류동우 | 진행 예정 |
+| 직접 촬영 사진(30~40장) 일반화 검증, 데모 UI | 공동 | 진행 예정 |
+
+## 데이터셋
+
+- Kaggle [`techsash/waste-classification-data`](https://www.kaggle.com/datasets/techsash/waste-classification-data) (O / R 2클래스)
+- 용량 문제로 저장소에는 포함하지 않았습니다. 직접 받아서 `DATASET/TRAIN/{O,R}`, `DATASET/TEST/{O,R}` 구조로 배치하세요.
+- 원본 TRAIN/TEST 사이에 **내용이 같은 이미지가 있어서**(MD5 기준) 그대로 다시 나누면 test 로 누수가 생깁니다.
+  `1_data_split.py` 가 중복을 제거하고(25,077장 → 24,750장, O/R 양쪽에 있는 1건은 라벨 모호로 제외) 다시 분할합니다.
+
+| 분할 | O | R |
+|---|---|---|
+| train (70%) | 9,555 | 7,769 |
+| val (15%) | 2,047 | 1,665 |
+| test (15%) | 2,048 | 1,666 |
+
+클래스 불균형(O 약 55% / R 약 45%)은 클래스 가중 CrossEntropyLoss 로 보정합니다. 클래스 매핑은 `O=0, R=1` 입니다.
+
+## 폴더 / 파일 구성
+
+```
+1_data_split.py          원본 -> train/val/test 분할 (MD5 중복 제거, stratify, seed 42)
+2_teacher_finetune.py    ResNet18 파인튜닝. 기본은 backbone freeze, --unfreeze 는 전체 학습
+3_evaluate.py            evaluate_model(): Accuracy/Precision/Recall/F1/Confusion Matrix (모든 모델 공통)
+4_run_eval.py            저장된 teacher 가중치를 test set 으로 평가
+5_compare.py             freeze vs unfreeze 비교표/그래프 생성
+results/                 결과 표와 그래프
+teacher_history*.json    epoch 별 loss / acc / 학습 시간
+```
+
+## 실행 방법
+
+환경: Python 3.11, PyTorch 2.11 (CUDA 12.8 빌드). RTX 50 시리즈(Blackwell)는 CUDA 12.8 이상 빌드가 필요합니다.
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install torch==2.11.0+cu128 torchvision --index-url https://download.pytorch.org/whl/cu128
+pip install scikit-learn matplotlib pillow
+
+python 1_data_split.py                       # data/{train,val,test}/{O,R} 생성
+python 2_teacher_finetune.py                 # freeze   -> teacher_resnet18.pth
+python 2_teacher_finetune.py --unfreeze      # unfreeze -> teacher_resnet18_unfreeze.pth
+python 4_run_eval.py                         # test 평가
+python 5_compare.py                          # 비교표
+```
+
+경로는 `C:/archive/...` 로 되어 있으니 환경에 맞게 각 스크립트 상단의 경로 상수를 바꿔 주세요.
+`.pth` 가중치 파일은 저장소에 포함하지 않았습니다.
+
+## Teacher 실험 결과
+
+입력 224x224, ImageNet 정규화, batch 32, 15 epoch, Adam(lr=1e-4), 클래스 가중 손실로 두 버전의 조건을 동일하게 맞췄습니다.
+test set(3,714장) 기준입니다.
+
+| 모델 | Test Acc | Precision | Recall | F1 | 총 학습시간 |
+|---|---|---|---|---|---|
+| ResNet18 freeze (fc만 학습) | 92.62% | 0.906 | 0.932 | 0.919 | 634초 |
+| ResNet18 unfreeze (전체 학습) | **95.37%** | 0.952 | 0.944 | 0.948 | 1,135초 (1.79배) |
+
+- 전체를 학습(unfreeze)하면 정확도가 약 2.75%p 높아지고 학습 시간은 약 1.8배 늘어납니다.
+- unfreeze 는 train 정확도가 99% 대인데 val 은 95% 대라서 과적합 경향이 있습니다.
+- 시드를 고정하지 않아서 재실행하면 소수점 둘째 자리 정도 달라질 수 있습니다.
+- 상세 표와 그래프는 `results/` 를 참고하세요.
+
+## 앞으로 할 일
+
+- 일반 학습 Student CNN vs KD Student 비교 (같은 입력 크기, batch, epoch 조건)
+- 모든 모델에 `3_evaluate.py` 의 `evaluate_model()` 을 동일하게 적용해 공정 비교
+- 직접 촬영한 사진으로 일반화 성능 확인, 데모 프로그램 제작
