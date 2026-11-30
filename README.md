@@ -20,7 +20,9 @@ ResNet18 teacher를 파인튜닝하고, 전공책 스타일의 간단한 CNN stu
 ## 데이터셋
 
 - Kaggle [`techsash/waste-classification-data`](https://www.kaggle.com/datasets/techsash/waste-classification-data) (O / R 2클래스)
-- 용량 문제로 저장소에는 포함하지 않았습니다. 직접 받아서 `DATASET/TRAIN/{O,R}`, `DATASET/TEST/{O,R}` 구조로 배치하세요.
+- 용량 문제로 저장소에는 포함하지 않았습니다. 아래 둘 중 한 가지 방법으로 준비하세요.
+  - **(권장) 분할 완료본 받기**: [Releases `v0.2-data`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.2-data) 의 `data_split.zip` 을 받아 저장소 루트에서 압축을 풀면 `data/{train,val,test}/{O,R}` 가 생깁니다. 이 경우 `1_data_split.py` 는 실행하지 않아도 됩니다.
+  - **원본부터 직접 만들기**: Kaggle 에서 받아 `DATASET/TRAIN/{O,R}`, `DATASET/TEST/{O,R}` 구조로 배치한 뒤 `1_data_split.py` 를 실행합니다.
 - 원본 TRAIN/TEST 사이에 **내용이 같은 이미지가 있어서**(MD5 기준) 그대로 다시 나누면 test 로 누수가 생깁니다.
   `1_data_split.py` 가 중복을 제거하고(25,077장 → 24,750장, O/R 양쪽에 있는 1건은 라벨 모호로 제외) 다시 분할합니다.
 
@@ -75,7 +77,7 @@ venv\Scripts\activate
 pip install torch==2.11.0+cu128 torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install scikit-learn matplotlib pillow
 
-python 1_data_split.py                       # data/{train,val,test}/{O,R} 생성
+python 1_data_split.py                       # data/{train,val,test}/{O,R} 생성 (Release 의 data_split.zip 을 풀었다면 생략)
 python 2_teacher_finetune.py                 # freeze   -> teacher_resnet18.pth
 python 2_teacher_finetune.py --unfreeze      # unfreeze -> teacher_resnet18_unfreeze.pth
 python 4_run_eval.py                         # test 평가
@@ -83,7 +85,12 @@ python 5_compare.py                          # 비교표
 ```
 
 모든 경로는 스크립트가 있는 폴더(저장소 루트) 기준 상대경로라서, 저장소를 어디에 받아도 그대로 동작합니다.
-`DATASET/` 폴더만 저장소 루트에 직접 넣어 주세요. `.pth` 가중치 파일은 저장소에 포함하지 않았습니다.
+데이터(`data/` 또는 `DATASET/`)와 `.pth` 가중치 파일은 저장소에 포함하지 않았습니다. 둘 다 Releases 에서 받을 수 있습니다.
+
+| 받을 것 | Release | 둘 곳 |
+|---|---|---|
+| 분할 데이터 `data_split.zip` | [`v0.2-data`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.2-data) | 저장소 루트에서 압축 해제 -> `data/` |
+| Teacher 가중치 `teacher_resnet18_unfreeze.pth` | [`v0.1-teacher`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.1-teacher) | 저장소 루트 |
 
 ## Teacher 실험 결과
 
