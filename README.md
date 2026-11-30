@@ -32,6 +32,26 @@ ResNet18 teacher를 파인튜닝하고, 전공책 스타일의 간단한 CNN stu
 
 클래스 불균형(O 약 55% / R 약 45%)은 클래스 가중 CrossEntropyLoss 로 보정합니다. 클래스 매핑은 `O=0, R=1` 입니다.
 
+## 데이터 전처리
+
+**1) 파일 정리 — `1_data_split.py` (결과가 `data/` 에 저장됨)**
+
+1. `DATASET/TRAIN`, `DATASET/TEST` 의 O/R 이미지를 클래스별로 전부 모읍니다(원본 분할은 무시).
+2. MD5 해시로 내용이 같은 이미지를 제거합니다. 같은 클래스 안 중복은 1장만 남기고, O/R 양쪽에 있는 이미지는 라벨이 모호해 둘 다 제거합니다.
+3. 클래스별로 섞어 70/15/15 로 나눕니다(stratified, seed 42).
+4. `data/{train,val,test}/{O,R}` 로 복사합니다(`ImageFolder` 형식).
+
+**2) 모델 입력 변환 — 학습/평가 시 `transforms` 로 매번 적용 (저장하지 않음)**
+
+- `Resize((224, 224))` → `ToTensor()` → ImageNet 평균/표준편차 `Normalize`
+- 원본 크기는 가로 51~1460, 세로 69~1500 으로 제각각이라 224x224 로 통일합니다.
+- student 도 같은 변환을 써야 teacher 와 공정하게 비교됩니다.
+- 데이터 증강(flip, 회전 등)은 아직 쓰지 않았습니다.
+
+**3) 검사 결과**: 깨진 파일 0건. 이미지 모드는 RGB 24,705장, 팔레트(P) 372장이며 `ImageFolder` 가 RGB 로 변환해 불러오므로 문제 없습니다. 원본 TRAIN-TEST 사이 같은 이미지 285건을 발견해 제거했습니다(25,077 → 24,750장).
+
+`python 6_preprocess_report.py` 를 실행하면 위 과정을 보여 주는 그림이 `results/preprocessing/` 에 만들어집니다.
+
 ## 폴더 / 파일 구성
 
 ```
@@ -40,6 +60,7 @@ ResNet18 teacher를 파인튜닝하고, 전공책 스타일의 간단한 CNN stu
 3_evaluate.py            evaluate_model(): Accuracy/Precision/Recall/F1/Confusion Matrix (모든 모델 공통)
 4_run_eval.py            저장된 teacher 가중치를 test set 으로 평가
 5_compare.py             freeze vs unfreeze 비교표/그래프 생성
+6_preprocess_report.py   전처리 과정 그림(중복 제거, 크기 분포, 분할, 변환 예시) 생성
 results/                 결과 표와 그래프
 teacher_history*.json    epoch 별 loss / acc / 학습 시간
 ```
