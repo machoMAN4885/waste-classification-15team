@@ -1,0 +1,14 @@
+조건: 224x224, batch 32, 15 epoch, Adam lr=0.001, KD T=4.0, alpha=0.7, 시드 [42, 43, 44]
+Teacher-ResNet18: acc 0.9537, F1 0.9482, AUC 0.9872, 파라미터 11,177,538
+
+Student-S: 파라미터 97,938 (teacher 의 1/114), MACs 1/9.3, CPU 추론 3.7배 빠름
+  baseline  acc 0.8987 | F1 0.8893 | MCC 0.7965 | AUC 0.9570 | teacher 일치율 0.9114
+  KD        acc 0.9018 | F1 0.8910 | MCC 0.8017 | AUC 0.9572 | teacher 일치율 0.9162
+  KD 효과   acc +0.31%p (시드별 +0.22 ~ +0.43%p, 3/3 시드에서 KD 가 높음, McNemar 유의 0/3)
+  teacher 대비 정확도 차이: baseline -5.50%p, KD -5.19%p
+
+Student-M: 파라미터 389,410 (teacher 의 1/29), MACs 1/2.5, CPU 추론 1.8배 빠름
+  baseline  acc 0.9067 | F1 0.8978 | MCC 0.8125 | AUC 0.9604 | teacher 일치율 0.9187
+  KD        acc 0.9049 | F1 0.8947 | MCC 0.8080 | AUC 0.9603 | teacher 일치율 0.9187
+  KD 효과   acc -0.18%p (시드별 -0.38 ~ +0.05%p, 1/3 시드에서 KD 가 높음, McNemar 유의 0/3)
+  teacher 대비 정확도 차이: baseline -4.70%p, KD -4.88%p

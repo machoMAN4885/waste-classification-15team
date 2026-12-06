@@ -1,0 +1,7 @@
+model,seed,baseline만 정답 (b),KD만 정답 (c),p-value,유의(p<0.05)
+Student-S,42,43,51,0.4704921148903706,False
+Student-S,43,52,63,0.3511253697554321,False
+Student-S,44,49,65,0.15976150778501866,False
+Student-M,42,61,63,0.9284921641248497,False
+Student-M,43,51,43,0.4704921148903706,False
+Student-M,44,58,44,0.1977898630680834,False

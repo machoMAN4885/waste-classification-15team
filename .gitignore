@@ -10,3 +10,7 @@ data/
 # 모델 가중치 (팀원에게 별도 공유) 및 이전 실행 백업
 *.pth
 backup_run1/
+
+# Release 에서 받은 데이터 압축 파일, 노트북 임시 파일
+data_split.zip
+.ipynb_checkpoints/

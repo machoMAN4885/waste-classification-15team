@@ -13,8 +13,8 @@ ResNet18 teacher를 파인튜닝하고, 전공책 스타일의 간단한 CNN stu
 | 데이터 정리 / 분할 (중복 제거 포함) | 이새열 | 완료 |
 | Teacher(ResNet18) 파인튜닝 — freeze / unfreeze 비교 | 이새열 | 완료 |
 | 평가 지표(표/그래프) | 이새열 | 완료 |
-| Student CNN 구현, 일반 학습 | 류동우 | 진행 예정 |
-| KD 학습, 일반 student vs KD student 비교 | 류동우 | 진행 예정 |
+| Student CNN 구현(S/M), 일반 학습 | 류동우 | 완료 |
+| KD 학습, 일반 student vs KD student 비교 | 류동우 | 완료 |
 | 직접 촬영 사진(30~40장) 일반화 검증, 데모 UI | 공동 | 진행 예정 |
 
 ## 데이터셋
@@ -63,6 +63,7 @@ ResNet18 teacher를 파인튜닝하고, 전공책 스타일의 간단한 CNN stu
 4_run_eval.py            저장된 teacher 가중치를 test set 으로 평가
 5_compare.py             freeze vs unfreeze 비교표/그래프 생성
 6_preprocess_report.py   전처리 과정 그림(중복 제거, 크기 분포, 분할, 변환 예시) 생성
+7_student_kd.ipynb       Student CNN(S/M) 구현, 지식 증류 학습, baseline vs KD 비교 평가 (결과: results/kd/)
 results/                 결과 표와 그래프
 teacher_history*.json    epoch 별 loss / acc / 학습 시간
 ```
@@ -107,8 +108,34 @@ test set(3,714장) 기준입니다.
 - 시드를 고정하지 않아서 재실행하면 소수점 둘째 자리 정도 달라질 수 있습니다.
 - 상세 표와 그래프는 `results/` 를 참고하세요.
 
+## Student / 지식 증류 실험 결과
+
+`7_student_kd.ipynb` 에서 실행합니다. `data/` 와 `teacher_resnet18_unfreeze.pth` 가 저장소 루트에 있어야 하고,
+추가로 `pip install pandas scipy jupyter` 가 필요합니다. RTX 5080 기준 전체 실행에 약 30분 걸립니다(`SEEDS = [42]` 로 줄이면 약 10분).
+
+- Student: `Conv3x3-BN-ReLU-MaxPool` 블록 4개 + GAP + Linear. S 는 채널 16-32-64-128, M 은 32-64-128-256 입니다.
+- KD: teacher(ResNet18 unfreeze)의 logit 을 temperature 4 로 부드럽게 만들어 모방(비중 0.7) + 정답 CE(비중 0.3).
+- 공통 조건: 입력 224x224, batch 32, 15 epoch, Adam(lr=1e-3, cosine), 클래스 가중 손실, 좌우 반전 증강.
+  baseline 과 KD 는 초기 가중치와 배치 순서까지 같고 손실만 다릅니다.
+- 시드 3개(42, 43, 44)로 반복한 test set(3,714장) 평균 ± 표준편차입니다.
+
+| 모델 | 파라미터 | Test Acc | F1 | MCC | ROC-AUC | Log loss | ECE |
+|---|---|---|---|---|---|---|---|
+| Teacher ResNet18 | 11,177,538 | 0.9537 | 0.9482 | 0.9063 | 0.9872 | — | — |
+| Student-S baseline | 97,938 | 0.8987 ± 0.0003 | 0.8893 | 0.7965 | 0.9570 | 0.2667 | 0.0154 |
+| Student-S KD | 97,938 | 0.9018 ± 0.0009 | 0.8910 | 0.8017 | 0.9572 | 0.4383 | 0.0664 |
+| Student-M baseline | 389,410 | 0.9067 ± 0.0013 | 0.8978 | 0.8125 | 0.9604 | 0.2556 | 0.0162 |
+| Student-M KD | 389,410 | 0.9049 ± 0.0013 | 0.8947 | 0.8080 | 0.9603 | 0.4211 | 0.0641 |
+
+- **이 설정에서는 지식 증류의 효과가 뚜렷하지 않았습니다.** Student-S 는 KD 가 정확도 +0.31%p(3개 시드 모두 상승),
+  Student-M 은 -0.18%p 였고, McNemar 검정에서는 6번 비교 모두 유의하지 않았습니다(p > 0.05).
+- KD student 는 확률이 덜 정확합니다(log loss, ECE 가 나빠짐). 부드러운 teacher 분포를 따라 배워 확신도가 낮게 나오기 때문입니다.
+- Student 는 teacher 보다 약 5%p 낮지만 훨씬 가볍습니다. S 는 파라미터 1/114, 연산량 1/9.3, CPU 추론 3.7배 빠름(2.1ms vs 7.8ms/장),
+  M 은 파라미터 1/29, 연산량 1/2.5, CPU 추론 1.8배 빠름.
+- 15 epoch 시점에 train 정확도가 약 90% 로 아직 오르는 중이라 student 가 덜 학습된 상태입니다.
+- 지표별 표(Precision/Recall/Specificity/PR-AUC/Brier/teacher 일치율 등), 혼동행렬, ROC/PR 곡선, 학습곡선은 노트북과 `results/kd/` 에 있습니다.
+
 ## 앞으로 할 일
 
-- 일반 학습 Student CNN vs KD Student 비교 (같은 입력 크기, batch, epoch 조건)
-- 모든 모델에 `3_evaluate.py` 의 `evaluate_model()` 을 동일하게 적용해 공정 비교
+- KD 하이퍼파라미터(temperature, alpha) 탐색, epoch 을 늘렸을 때 KD 효과 재확인
 - 직접 촬영한 사진으로 일반화 성능 확인, 데모 프로그램 제작
