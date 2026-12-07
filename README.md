@@ -172,6 +172,8 @@ test set(3,714장) 기준입니다.
 
 ## 앞으로 할 일
 
+- 후속 실험 계획과 역할 분담은 [`KD_NEXT_STEPS.md`](KD_NEXT_STEPS.md) 에 있습니다. 노트북 10장에서 셀을 나눠 진행합니다(10-L 절은 이새열의 독립 실험).
+
 - 라벨 10% 실험(baseline / logit KD + 라벨 없는 데이터 / subclass 증류 + 라벨 없는 데이터)을 시드 43, 44 로 반복해 재현 확인, 유지되면 Student-M 에 적용
 
 - KD 하이퍼파라미터(temperature, alpha) 탐색, epoch 을 늘렸을 때 KD 효과 재확인
