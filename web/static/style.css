@@ -1,0 +1,73 @@
+:root {
+  --ink: #111827; --muted: #9ca3af; --light: #e5e7eb; --bg: #fafafa;
+  --accent: #2563eb; --accent-soft: #dbeafe; --gray: #6b7280; --gray-soft: #f3f4f6;
+  --o: #2563eb; --r: #6b7280;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+header { padding: 28px 32px 16px; border-bottom: 1px solid var(--light); background: #fff; }
+header h1 { margin: 0; font-size: 24px; font-weight: 700; }
+header h1 span { color: var(--muted); font-weight: 400; font-size: 16px; margin-left: 8px; }
+header p { margin: 6px 0 0; color: var(--gray); font-size: 13px; }
+
+.layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; padding: 24px 32px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+aside .drop {
+  display: block; border: 1.5px dashed var(--muted); border-radius: 10px; background: #fff;
+  padding: 18px 14px; text-align: center; cursor: pointer; transition: border-color .15s;
+}
+aside .drop:hover, aside .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+aside .drop strong { display: block; font-size: 15px; }
+aside .drop span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+aside h2 { font-size: 12px; color: var(--muted); font-weight: 600; margin: 20px 0 8px; letter-spacing: .04em; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.gallery img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; cursor: pointer;
+  border: 2px solid transparent; opacity: .85; transition: .12s;
+}
+.gallery img:hover { opacity: 1; }
+.gallery img.sel { border-color: var(--accent); opacity: 1; }
+
+.preview-row { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+#preview {
+  width: 132px; height: 132px; object-fit: cover; border-radius: 10px;
+  border: 1px solid var(--light); background: #fff;
+}
+.meta { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.src { color: var(--gray); }
+.truth, .agree { font-size: 12px; padding: 3px 10px; border-radius: 999px; display: inline-block; width: fit-content; }
+.truth { background: var(--gray-soft); color: var(--gray); }
+.agree.ok { background: var(--accent-soft); color: var(--accent); }
+.agree.no { background: #fee2e2; color: #b91c1c; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+.card { background: #fff; border: 1px solid var(--light); border-radius: 12px; padding: 16px 18px; }
+.card h3 { margin: 0 0 12px; font-size: 13px; color: var(--gray); font-weight: 600; }
+
+.answer .badge { font-size: 30px; font-weight: 700; }
+.answer .badge.O { color: var(--o); }
+.answer .badge.R { color: var(--r); }
+.answer .conf { color: var(--muted); font-size: 13px; margin-left: 8px; }
+.bars { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: 70px 1fr 46px; align-items: center; gap: 8px; font-size: 12px; }
+.bar-track { height: 8px; background: var(--gray-soft); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-fill.O { background: var(--o); }
+.bar-fill.R { background: var(--r); }
+.bar-val { text-align: right; color: var(--gray); }
+
+.dist svg { width: 100%; height: auto; display: block; }
+.card.wide { grid-column: 1 / -1; }
+.cmp-row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 10px; margin-bottom: 4px; }
+.cmp-row span { font-size: 11px; color: var(--gray); }
+.cmp-row svg { width: 100%; height: auto; display: block; }
+.cmp-note { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+.dist .legend { display: flex; gap: 14px; font-size: 11px; color: var(--gray); margin-top: 6px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+.dot.O { background: var(--o); } .dot.R { background: var(--r); }
+.empty { color: var(--muted); font-size: 13px; padding: 20px 0; }

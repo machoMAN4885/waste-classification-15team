@@ -1,0 +1,251 @@
+{
+  "teacher_orig": 0.9537,
+  "teacher_sub": 0.94,
+  "student_S_orig": 0.8987,
+  "param_ratio": 114,
+  "gap_pp": 5.5,
+  "orig_gain_S": 0.31,
+  "orig_gain_M": -0.18,
+  "mcnemar": "0/6",
+  "diag": {
+    "teacher_train_acc": 99.8,
+    "ece_E0": 0.013,
+    "ece_E1": 0.066
+  },
+  "turning": {
+    "L2": 1.43,
+    "S2": 1.99,
+    "S2_acc": 0.9006,
+    "E0_acc": 0.8971
+  },
+  "nb8": {
+    "ax1_250": 0.88,
+    "ax1_4000": 0.13,
+    "ax2_250": 5.06,
+    "ax2_2000": 0.36,
+    "equiv_250": 4.28
+  },
+  "nb9": {
+    "C_A": {
+      "mean": 0.8292945611200853,
+      "lo": 0.4860842407779435,
+      "hi": 1.172504881462227,
+      "p": 0.00039730681307621426,
+      "n_pos": 9,
+      "d": [
+        -0.054,
+        1.589,
+        0.512,
+        0.862,
+        1.373,
+        0.485,
+        1.023,
+        0.808,
+        0.565,
+        1.131
+      ]
+    },
+    "C_B": {
+      "mean": 1.2385568120624657,
+      "lo": 1.0261989809853502,
+      "hi": 1.4509146431395812,
+      "p": 3.4193639480857723e-07,
+      "n_pos": 10,
+      "d": [
+        1.212,
+        0.996,
+        1.265,
+        1.669,
+        1.373,
+        1.212,
+        1.562,
+        0.7,
+        0.942,
+        1.454
+      ]
+    },
+    "C_ALS": {
+      "mean": 1.2950996230479261,
+      "lo": 0.9601990348276537,
+      "hi": 1.6300002112681986,
+      "p": 1.0764229865058229e-05,
+      "n_pos": 10,
+      "d": [
+        0.377,
+        0.889,
+        0.969,
+        1.4,
+        1.696,
+        1.131,
+        1.804,
+        1.212,
+        1.696,
+        1.777
+      ]
+    },
+    "B_A": {
+      "mean": -0.4092622509423805,
+      "lo": -0.791885754139684,
+      "hi": -0.026638747745076963,
+      "p": 0.038632704834825955,
+      "n_pos": 2,
+      "d": [
+        -1.265,
+        0.592,
+        -0.754,
+        -0.808,
+        0.0,
+        -0.727,
+        -0.539,
+        0.108,
+        -0.377,
+        -0.323
+      ]
+    },
+    "threshold": 1.0,
+    "subclass_eff": 8.3
+  },
+  "nb10": {
+    "CU_A": {
+      "500": {
+        "mean": 0.8616047388260629,
+        "lo": -0.23631922507364778,
+        "hi": 1.9595287027257737,
+        "p": 0.09486766808456325,
+        "n_pos": 4,
+        "d": [
+          1.427,
+          1.669,
+          0.162,
+          1.373,
+          -0.323
+        ]
+      },
+      "1500": {
+        "mean": 0.7700592353257929,
+        "lo": 0.3331350121140296,
+        "hi": 1.206983458537556,
+        "p": 0.008082487133241903,
+        "n_pos": 5,
+        "d": [
+          0.862,
+          0.485,
+          0.592,
+          1.346,
+          0.565
+        ]
+      },
+      "2500": {
+        "mean": 1.0446957458266002,
+        "lo": 0.6282024183577584,
+        "hi": 1.461189073295442,
+        "p": 0.00223465319204967,
+        "n_pos": 5,
+        "d": [
+          1.535,
+          1.104,
+          1.104,
+          0.646,
+          0.835
+        ]
+      }
+    },
+    "C_A": {
+      "500": {
+        "mean": 0.35002692514808587,
+        "lo": -0.010821780884249399,
+        "hi": 0.7108756311804212,
+        "p": 0.05447805516177794,
+        "n_pos": 5,
+        "d": [
+          0.242,
+          0.619,
+          0.108,
+          0.7,
+          0.081
+        ]
+      },
+      "1500": {
+        "mean": 0.4954227248249854,
+        "lo": 0.06364502067300065,
+        "hi": 0.9272004289769702,
+        "p": 0.033352962919809125,
+        "n_pos": 5,
+        "d": [
+          0.619,
+          0.942,
+          0.027,
+          0.592,
+          0.296
+        ]
+      },
+      "2500": {
+        "mean": 0.5492730210016172,
+        "lo": -0.04059078669732097,
+        "hi": 1.1391368287005554,
+        "p": 0.06097978132642978,
+        "n_pos": 4,
+        "d": [
+          0.889,
+          0.969,
+          0.754,
+          -0.162,
+          0.296
+        ]
+      }
+    },
+    "drops": {
+      "A": 3.04,
+      "C": 3.24,
+      "CU": 3.23
+    },
+    "verdict": "그렇다고 말할 수 없다"
+  },
+  "fidelity": {
+    "chance": 5.0,
+    "nb9_C": 60.09962304792676,
+    "nb10": {
+      "C(sub)@500": 44.238018309100696,
+      "C(sub)@1500": 52.035541195476576,
+      "C(sub)@2500": 56.058158319870756,
+      "CU(sub+U)@500": 45.84275713516425,
+      "CU(sub+U)@1500": 54.351103931071634,
+      "CU(sub+U)@2500": 57.81906300484651
+    }
+  },
+  "dataset": {
+    "train": {
+      "n": 17324,
+      "O": 9555,
+      "R": 7769
+    },
+    "val": {
+      "n": 3712,
+      "O": 2047,
+      "R": 1665
+    },
+    "test": {
+      "n": 3714,
+      "O": 2048,
+      "R": 1666
+    }
+  },
+  "figures": {
+    "ex_O": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\ex_O.png",
+    "ex_R": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\ex_R.png",
+    "fig0_original": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig0_original.png",
+    "fig1_acc_curves": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig1_acc_curves.png",
+    "fig2_fulllabel": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig2_fulllabel.png",
+    "fig3_equiv_bars": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig3_equiv_bars.png",
+    "fig4_ece_delta": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig4_ece_delta.png",
+    "fig5_subclass_compare": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig5_subclass_compare.png",
+    "fig6_leakage": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig6_leakage.png",
+    "fig7_subclass_examples": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\fig7_subclass_examples.png",
+    "figA_unified": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\figA_unified.png",
+    "figB_label_equiv": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\figB_label_equiv.png",
+    "figC_calibration": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\figC_calibration.png",
+    "figD_fidelity": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\figD_fidelity.png",
+    "figS2_conditions": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\figS2_conditions.png",
+    "figS3_axes": "D:\\repos\\aiP\\waste-classification-15team\\results\\story\\figures\\figS3_axes.png"
+  }
+}

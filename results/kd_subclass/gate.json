@@ -1,0 +1,20 @@
+{
+  "d_n": 5000,
+  "budget_steps": 24000,
+  "pilot_baseline_val_acc": 0.9016702771186829,
+  "T_bin_val_acc": 0.9420797228813171,
+  "gate": {
+    "acc_drop_max": 0.005,
+    "gap_min": 0.03,
+    "eff_sub_min": 2.0,
+    "flip_agree_min": 0.8
+  },
+  "chosen": "T_sub_S5_b0.1",
+  "S": 5,
+  "beta": 0.1,
+  "val_acc": 0.9455819129943848,
+  "gap_vs_A": 0.043911635875701904,
+  "G2": true,
+  "passed": true,
+  "reason": "모든 관문 통과"
+}

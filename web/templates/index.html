@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KD 데모 — teacher vs student vs baseline</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>KD 데모 <span>teacher vs student vs baseline</span></h1>
+  <p>사진을 올리거나 held-out 테스트 이미지를 고르면, teacher · subclass 증류 student · 20출력 baseline의 답과 subclass 분포를 비교합니다.</p>
+</header>
+
+<div class="layout">
+  <aside>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" hidden>
+      <strong>사진 업로드</strong>
+      <span>클릭 또는 끌어다 놓기 · 학습에 쓰인 적 없는 사진</span>
+    </label>
+    <h2>held-out 테스트 이미지</h2>
+    <div class="gallery" id="gallery"></div>
+  </aside>
+
+  <main>
+    <div class="preview-row">
+      <img id="preview" alt="선택 이미지">
+      <div class="meta">
+        <div id="source" class="src">이미지를 선택하세요</div>
+        <div id="truth" class="truth"></div>
+        <div id="agree" class="agree"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h3>① teacher 답</h3>
+        <div class="answer" id="t-answer"></div>
+      </section>
+      <section class="card">
+        <h3>② teacher subclass 분포</h3>
+        <div class="dist" id="t-dist"></div>
+      </section>
+      <section class="card">
+        <h3>③ student KD 답</h3>
+        <div class="answer" id="s-answer"></div>
+      </section>
+      <section class="card">
+        <h3>④ student KD subclass 분포</h3>
+        <div class="dist" id="s-dist"></div>
+      </section>
+      <section class="card">
+        <h3>⑤ baseline A20 답</h3>
+        <div class="answer" id="b-answer"></div>
+      </section>
+      <section class="card">
+        <h3>⑥ baseline A20 subclass 분포</h3>
+        <div class="dist" id="b-dist"></div>
+      </section>
+      <section class="card wide">
+        <h3>⑦ subclass 분포 비교 — teacher / student KD / baseline A20</h3>
+        <div id="cmp"></div>
+        <p class="cmp-note">baseline A20 = 20출력 head, 정답만, teacher 없음. 20출력 구조만으로는 teacher의 subclass 분포를 따라가지 못하고, subclass 증류 student만 teacher와 같은 subclass에 확률을 준다는 것을 확인할 수 있습니다.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
