@@ -22,7 +22,10 @@ research_story.pdf
 # 다중분류 실험 (별도 보관)
 multiclass-dataset-resized/
 13_multiclass_kd.ipynb
-results/multiclass_kd*/
+# 결과 표/그림/로그는 저장소에 포함, 대용량 캐시·체크포인트·logits 만 제외
+results/multiclass_kd*/cache/
+results/multiclass_kd*/ckpt/
+results/multiclass_kd*/*.npy
 
 # 별도 관리하는 후속 실험 계획
 KD_NEXT_STEPS.md

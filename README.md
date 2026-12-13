@@ -86,12 +86,15 @@ python 5_compare.py                          # 비교표
 ```
 
 모든 경로는 스크립트가 있는 폴더(저장소 루트) 기준 상대경로라서, 저장소를 어디에 받아도 그대로 동작합니다.
-데이터(`data/` 또는 `DATASET/`)와 `.pth` 가중치 파일은 저장소에 포함하지 않았습니다. 둘 다 Releases 에서 받을 수 있습니다.
+데이터(`data/` 또는 `DATASET/`)와 `.pth` 가중치 파일은 저장소에 포함하지 않았습니다. 실험 결과(`results/`)는 저장소에 포함되어 있고, 학습된 체크포인트(`checkpoints/`, `results/multiclass_kd*/ckpt/`)는 Releases 에서 받을 수 있습니다.
 
 | 받을 것 | Release | 둘 곳 |
 |---|---|---|
 | 분할 데이터 `data_split.zip` | [`v0.2-data`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.2-data) | 저장소 루트에서 압축 해제 -> `data/` |
 | Teacher 가중치 `teacher_resnet18_unfreeze.pth` | [`v0.1-teacher`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.1-teacher) | 저장소 루트 |
+| Student 체크포인트 `checkpoints_student.zip` (140개) | [`v0.3-checkpoints`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.3-checkpoints) | 저장소 루트에서 압축 해제 -> `checkpoints/` |
+| Subclass teacher 체크포인트 `checkpoints_teacher.zip` (14개) | [`v0.3-checkpoints`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.3-checkpoints) | 저장소 루트에서 압축 해제 -> `checkpoints/` |
+| 다중분류 KD 체크포인트 `multiclass_kd_ckpt.zip` (21개) | [`v0.3-checkpoints`](https://github.com/machoMAN4885/waste-classification-15team/releases/tag/v0.3-checkpoints) | 저장소 루트에서 압축 해제 -> `results/multiclass_kd*/ckpt/` |
 
 ## Teacher 실험 결과
 

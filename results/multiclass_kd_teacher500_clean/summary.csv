@@ -1,0 +1,6 @@
+﻿,accuracy,accuracy,macro_f1,macro_f1,balanced_acc,balanced_acc,log_loss,log_loss,ece,ece,teacher_agree,teacher_agree,kl_teacher,kl_teacher,js_teacher,js_teacher,tv_teacher,tv_teacher,entropy,entropy,confidence,confidence
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+arm,,,,,,,,,,,,,,,,,,,,,,
+baseline,0.7507,0.0133,0.7298,0.0149,0.7407,0.011,0.7558,0.0219,0.0304,0.005,0.7143,0.007,0.6634,0.0069,0.1277,0.002,0.3112,0.0058,0.6766,0.0189,0.7481,0.0089
+kd,0.7282,0.0067,0.6978,0.0088,0.7006,0.0111,0.8256,0.017,0.0363,0.0165,0.7175,0.0089,0.5369,0.0242,0.1194,0.0048,0.3042,0.0085,0.743,0.0053,0.7291,0.0035
+teacher,0.8527,,0.8309,,0.8539,,0.4404,,0.0237,,1.0,,0.0,,0.0,,0.0,,0.404,,0.8621,

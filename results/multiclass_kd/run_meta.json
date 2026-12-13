@@ -1,0 +1,36 @@
+{
+  "class_names": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "n_total": 2527,
+  "teacher_n": 1527,
+  "student_n": 1000,
+  "kd_leakage": true,
+  "val_n": 300,
+  "test_n": 700,
+  "labeled_n": 100,
+  "unlabeled_n": 900,
+  "teacher_epochs": 20,
+  "student_epochs": 150,
+  "alpha": 0.7,
+  "T": 2.0,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "device": "NVIDIA GeForce RTX 5080",
+  "models": {
+    "teacher": "ResNet18 11.18M",
+    "student": "StudentCNN ~98K"
+  },
+  "arms": [
+    "baseline100",
+    "KD"
+  ]
+}
